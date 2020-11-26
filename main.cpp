@@ -5,21 +5,27 @@
 #include "lwip.h"
 #define __STDC_FORMAT_MACROS
 #include "udp.h"
+#include "dataStruct.h"
 #include "f767eth.h"
 
-int main() {
+f767eth udp;
 
-    f767eth udp;
+void buf(){
+    udp.send();
+}
+
+int main() {
     udp.init();
 
     Ticker test;
     Ticker test2;
 
     test.attach(MX_LWIP_Process, 0.00001);
-    test2.attach(&udp.send(), 0.00002);
+    test2.attach(&buf, 0.00002);
 
     while (1){
         wait_us(1);
     }
 
+    return 0;
 }

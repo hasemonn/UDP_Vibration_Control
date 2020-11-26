@@ -11,6 +11,8 @@ class f767eth{
     const unsigned short dst_port = 8080;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;
+    toMbed tombed;
+    toPC topc;
 public:
     void init();
     void release();
@@ -28,7 +30,7 @@ void f767eth::init() {
 //  const unsigned short src_port = 12345;
 //  const unsigned short dst_port = 8080;
 
-    IP4_ADDR(&dst_addr,192,168,2,184);
+    IP4_ADDR(&dst_addr,192,168,1,214);
 //    ip4addr_aton("10.0.1.4", &dst_addr);
 
     printf("%s\n\r", ip4addr_ntoa(&dst_addr));
@@ -37,8 +39,8 @@ void f767eth::init() {
 
     //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234);
     MX_LWIP_Process();
-    udp_bind(ptel_pcb, IP_ADDR_ANY, 1235);
-    udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(udp_echo_recv), NULL);
+    udp_bind(ptel_pcb, IP_ADDR_ANY, 54321);
+    udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(recv), NULL);
 }
 
 void f767eth::send() {
@@ -53,7 +55,6 @@ void f767eth::recv() {
     if (p != nullptr) {
         memcpy(&tombed, p->payload, p->len);
         pbuf_free(p); //De-allocate packet buffer
-        recv_count = 0;
     }
 }
 
