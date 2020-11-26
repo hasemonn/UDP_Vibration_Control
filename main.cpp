@@ -5,7 +5,6 @@
 #include "lwip.h"
 #define __STDC_FORMAT_MACROS
 #include "udp.h"
-#include "dataStruct.h"
 #include "f767eth.h"
 
 f767eth udp;
