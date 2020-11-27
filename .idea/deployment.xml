@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="PublishConfigData">
+  <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
       <paths name="CRL-SSK-Ubuntu (cda72966-8d22-4899-bfbc-ace224f12b1d)">
         <serverdata>
           <mappings>
             <mapping deploy="/clion/F767_simple_UDP" local="$PROJECT_DIR$" />
           </mappings>
+          <excludedPaths>
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
+          </excludedPaths>
         </serverdata>
       </paths>
       <paths name="CRL-shattle (739728b6-5af7-4425-8dc4-c488ec4cb1dc)">
@@ -19,8 +23,11 @@
       <paths name="Raspberry Pi 4 (e6097cb4-cc86-41d5-b25b-abb1e00865b3)">
         <serverdata>
           <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
+            <mapping deploy="/tmp/tmp.8R5TPWTkic" local="$PROJECT_DIR$" />
           </mappings>
+          <excludedPaths>
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
+          </excludedPaths>
         </serverdata>
       </paths>
       <paths name="Raspberrypi (197869f7-b9f9-4ebe-b229-961a09744919)">

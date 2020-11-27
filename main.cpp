@@ -7,14 +7,13 @@
 #include "udp.h"
 #include "f767eth.h"
 
-f767eth udp;
+f767eth udp{};
 
 void buf(){
     udp.send();
 }
 
 int main() {
-    udp.init();
 
     Ticker test;
     Ticker test2;

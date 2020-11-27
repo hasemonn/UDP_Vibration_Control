@@ -13,17 +13,17 @@ class f767eth{
     const unsigned short dst_port = 8080;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;
-    toMbed tombed;
-    toPC topc;
+    inline static toMbed tombed;
+    inline static toPC topc;
 public:
-    void init();
+    f767eth();
     void release();
     void bind();
     void send();
     static void recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_addr *addr, u16_t port);
 };
 
-void f767eth::init() {
+f767eth::f767eth() {
     MX_LWIP_Init();
     ptel_pcb = udp_new();
 
