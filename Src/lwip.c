@@ -50,6 +50,13 @@ uint8_t GATEWAY_ADDRESS[4];
 
 /* USER CODE BEGIN 2 */
 
+void MX_LWIP_Setaddres(int address1, int address2, int address3, int address4){
+    IP_ADDRESS[0] = address1;
+    IP_ADDRESS[1] = address2;
+    IP_ADDRESS[2] = address3;
+    IP_ADDRESS[3] = address4;
+}
+
 /* USER CODE END 2 */
 
 /**

@@ -16,14 +16,14 @@ class f767eth{
     inline static toMbed tombed;
     inline static toPC topc;
 public:
-    f767eth();
+    void init();
     void release();
     void bind();
     void send();
     static void recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_addr *addr, u16_t port);
 };
 
-f767eth::f767eth() {
+void f767eth::init() {
     MX_LWIP_Init();
     ptel_pcb = udp_new();
 
@@ -32,14 +32,14 @@ f767eth::f767eth() {
 //  const unsigned short src_port = 12345;
 //  const unsigned short dst_port = 8080;
 
-    IP4_ADDR(&dst_addr,192,168,1,214);
-//    ip4addr_aton("10.0.1.4", &dst_addr);
+//    IP4_ADDR(&dst_addr,192,168,1,125);
+    ip4addr_aton("10.0.1.4", &dst_addr);
 
     printf("%s\n\r", ip4addr_ntoa(&dst_addr));
 
     printf("%d\n\r", dst_addr);
 
-    //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234);
+    //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234); //sdfasd
     MX_LWIP_Process();
     udp_bind(ptel_pcb, IP_ADDR_ANY, 54321);
     udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(recv), NULL);
@@ -47,6 +47,7 @@ f767eth::f767eth() {
 
 void f767eth::send() {
     p_send = pbuf_alloc(PBUF_TRANSPORT, sizeof(topc), PBUF_RAM);
+    topc.test = tombed.test;
     memcpy(p_send->payload, &topc, sizeof(topc));
 //    udp_send(ptel_pcb, p);
     udp_sendto(ptel_pcb, p_send, &dst_addr, 50000);

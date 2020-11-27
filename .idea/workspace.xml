@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CMakeRunConfigurationManager" shouldGenerate="true" shouldDeleteObsolete="true">
-    <generated />
+    <generated>
+      <config projectName="mbed-dev" targetName="mbed-cli-build" />
+      <config projectName="mbed-dev" targetName="mbed-dev" />
+    </generated>
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
     <configurations>
@@ -11,7 +14,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="561ca9cf-22f5-4a8c-8fcb-ac44e46cf2fc" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Auto-Write_stlink.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Auto-Write_stlink.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Inc/lwip.h" beforeDir="false" afterPath="$PROJECT_DIR$/Inc/lwip.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Src/lwip.c" beforeDir="false" afterPath="$PROJECT_DIR$/Src/lwip.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/f767eth.h" beforeDir="false" afterPath="$PROJECT_DIR$/f767eth.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,8 +28,9 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:CRL-SSK-Ubuntu" />
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="origin/work" />
+    <option name="BRANCH" value="Kobayashi_Work" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
@@ -45,7 +53,7 @@
     <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
-    <property name="settings.editor.selected.configurable" value="web.server" />
+    <property name="settings.editor.selected.configurable" value="CPPToolchains" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
@@ -87,7 +95,7 @@
       <option name="presentableId" value="Default" />
       <updated>1606198482750</updated>
       <workItem from="1606198483824" duration="24212000" />
-      <workItem from="1606467114417" duration="28000" />
+      <workItem from="1606467114417" duration="8254000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <created>1606199793557</created>
@@ -131,7 +139,28 @@
       <option name="project" value="LOCAL" />
       <updated>1606466755503</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="include error">
+      <created>1606467211823</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1606467211823</updated>
+    </task>
+    <task id="LOCAL-00008" summary="include error">
+      <created>1606467255433</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1606467255433</updated>
+    </task>
+    <task id="LOCAL-00009" summary="marged">
+      <created>1606467319045</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1606467319045</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -141,19 +170,20 @@
     <MESSAGE value="initial commit" />
     <MESSAGE value="modifying" />
     <MESSAGE value="difficult code...?" />
-    <MESSAGE value="include error" />
     <MESSAGE value="fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix" />
+    <MESSAGE value="include error" />
+    <MESSAGE value="marged" />
+    <option name="LAST_COMMIT_MESSAGE" value="marged" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1606467118122">
+    <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1606467146585">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467118122" />
-    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1606466754668">
+    <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467146585" />
+    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1606467318446">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606466754668" />
+    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467318446" />
     <state width="938" height="282" key="GridCell.Tab.0.bottom" timestamp="1606467103253">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
@@ -170,25 +200,29 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state width="938" height="282" key="GridCell.Tab.0.right/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467103253" />
-    <state x="598" y="281" key="MultipleFileMergeDialog" timestamp="1606466775882">
+    <state x="598" y="281" key="MultipleFileMergeDialog" timestamp="1606467275983">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="598" y="281" key="MultipleFileMergeDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606466775882" />
-    <state x="468" y="165" key="SettingsEditor" timestamp="1606467141034">
+    <state x="598" y="281" key="MultipleFileMergeDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467275983" />
+    <state x="468" y="165" key="SettingsEditor" timestamp="1606468439865">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="468" y="165" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467141034" />
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1606466795979">
+    <state x="468" y="165" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606468439865" />
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1606467322233">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606466795979" />
-    <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1606465244301">
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467322233" />
+    <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1606467237162">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606465244301" />
+    <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467237162" />
     <state x="658" y="250" key="ftp.server.browser" timestamp="1606467056315">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="658" y="250" key="ftp.server.browser/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467056315" />
+    <state x="736" y="305" key="refactoring.ChangeSignatureDialog" timestamp="1606468822616">
+      <screen x="0" y="0" width="1920" height="1040" />
+    </state>
+    <state x="736" y="305" key="refactoring.ChangeSignatureDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606468822616" />
   </component>
 </project>
