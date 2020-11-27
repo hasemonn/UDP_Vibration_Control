@@ -16,14 +16,14 @@ class f767eth{
     inline static toMbed tombed;
     inline static toPC topc;
 public:
-    void init();
+    f767eth();
     void release();
     void bind();
     void send();
     static void recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_addr *addr, u16_t port);
 };
 
-void f767eth::init() {
+f767eth::f767eth() {
     MX_LWIP_Init();
     ptel_pcb = udp_new();
 
