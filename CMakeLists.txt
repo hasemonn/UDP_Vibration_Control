@@ -3,6 +3,7 @@
 # project.cmake file locally in your project directory.
 
 CMAKE_MINIMUM_REQUIRED(VERSION 3.9)
+
 SET(CMAKE_SYSTEM_NAME Generic)
 #SET(CMAKE_SYSTEM_PROCESSOR arm)
 SET(CMAKE_CROSSCOMPILING TRUE)
@@ -27,6 +28,7 @@ ENDIF ()
 
 # here starts the project
 PROJECT(mbed-dev C CXX ASM)
+set(CMAKE_CXX_STANDARD 17)
 
 # uncomment below to have a verbose build process
 #SET(CMAKE_VERBOSE_MAKEFILE ON)
