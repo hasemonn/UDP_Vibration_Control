@@ -13,8 +13,8 @@ class f767eth{
     const unsigned short dst_port = 8080;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;
-    toMbed tombed;
-    toPC topc;
+    inline static toMbed tombed;
+    inline static toPC topc;
 public:
     void init();
     void release();
