@@ -48,7 +48,6 @@ extern ETH_HandleTypeDef heth;
 
 /* LWIP init function */	
 void MX_LWIP_Init(void);
-void MX_LWIP_Setaddress(void);
 
 #if !WITH_RTOS
 /* USER CODE BEGIN 1 */
@@ -59,6 +58,9 @@ void MX_LWIP_Setaddress(void);
  */ 
 void MX_LWIP_Process(void);
 
+/* USER CODE BEGIN 1 */
+void MX_LWIP_Setaddres(uint8_t address1, uint8_t address2, uint8_t address3, uint8_t address4);
+void MX_LWIP_Readaddress();
 /* USER CODE END 1 */
 #endif /* WITH_RTOS */
 

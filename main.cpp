@@ -15,11 +15,14 @@ void buf(){
 
 int main() {
 
+    udp.init();
+
     Ticker test;
     Ticker test2;
 
-    test.attach(MX_LWIP_Process, 0.00001);
-    test2.attach(&buf, 0.00002);
+    test.attach(MX_LWIP_Process, 0.01); //0.00001
+    test2.attach(&buf, 0.02); //0.00002
+
 
     while (1){
         wait_us(1);

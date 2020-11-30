@@ -50,11 +50,26 @@ uint8_t GATEWAY_ADDRESS[4];
 
 /* USER CODE BEGIN 2 */
 
-void MX_LWIP_Setaddres(int address1, int address2, int address3, int address4){
+void MX_LWIP_Setaddres(uint8_t address1, uint8_t address2, uint8_t address3, uint8_t address4){
     IP_ADDRESS[0] = address1;
     IP_ADDRESS[1] = address2;
     IP_ADDRESS[2] = address3;
     IP_ADDRESS[3] = address4;
+}
+
+void MX_LWIP_Readaddress(){
+    //    IP_ADDRESS[0] = 10;
+    //    IP_ADDRESS[1] = 0;
+    //    IP_ADDRESS[2] = 1;
+    //    IP_ADDRESS[3] = 3;
+    NETMASK_ADDRESS[0] = 255;
+    NETMASK_ADDRESS[1] = 255;
+    NETMASK_ADDRESS[2] = 255;
+    NETMASK_ADDRESS[3] = 0;
+    GATEWAY_ADDRESS[0] = 10;
+    GATEWAY_ADDRESS[1] = 0;
+    GATEWAY_ADDRESS[2] = 1;
+    GATEWAY_ADDRESS[3] = 1;
 }
 
 /* USER CODE END 2 */
@@ -65,18 +80,19 @@ void MX_LWIP_Setaddres(int address1, int address2, int address3, int address4){
 void MX_LWIP_Init(void)
 {
 /* IP addresses initialization */
-  IP_ADDRESS[0] = 10;
-  IP_ADDRESS[1] = 0;
-  IP_ADDRESS[2] = 1;
-  IP_ADDRESS[3] = 3;
-  NETMASK_ADDRESS[0] = 255;
-  NETMASK_ADDRESS[1] = 255;
-  NETMASK_ADDRESS[2] = 255;
-  NETMASK_ADDRESS[3] = 0;
-  GATEWAY_ADDRESS[0] = 10;
-  GATEWAY_ADDRESS[1] = 0;
-  GATEWAY_ADDRESS[2] = 1;
-  GATEWAY_ADDRESS[3] = 1;
+//  IP_ADDRESS[0] = 10;
+//  IP_ADDRESS[1] = 0;
+//  IP_ADDRESS[2] = 1;
+//  IP_ADDRESS[3] = 3;
+//  NETMASK_ADDRESS[0] = 255;
+//  NETMASK_ADDRESS[1] = 255;
+//  NETMASK_ADDRESS[2] = 255;
+//  NETMASK_ADDRESS[3] = 0;
+//  GATEWAY_ADDRESS[0] = 10;
+//  GATEWAY_ADDRESS[1] = 0;
+//  GATEWAY_ADDRESS[2] = 1;
+//  GATEWAY_ADDRESS[3] = 1;
+    MX_LWIP_Readaddress();
 
   /* Initilialize the LwIP stack without RTOS */
   printf("bfore init\n\r");
@@ -114,12 +130,11 @@ void MX_LWIP_Init(void)
 
 /* USER CODE END 3 */
 
-  printf("test");
 //  gnetif.ip_addr.addr;
 
-  printf("%s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
-  printf("%s\n\r", ip4addr_ntoa(&gnetif.netmask));
-  printf("%s\n\r", ip4addr_ntoa(&gnetif.gw));
+  printf("set adresses: %s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
+  printf("set netmask: %s\n\r", ip4addr_ntoa(&gnetif.netmask));
+  printf("set gateway: %s\n\r", ip4addr_ntoa(&gnetif.gw));
 
 /* USER CODE BEGIN 3 */
 

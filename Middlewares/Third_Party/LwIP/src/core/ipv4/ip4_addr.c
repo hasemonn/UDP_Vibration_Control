@@ -37,6 +37,7 @@
  */
 
 #include "lwip/opt.h"
+#include "stdio.h"
 
 #if LWIP_IPV4
 

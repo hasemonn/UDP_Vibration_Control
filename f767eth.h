@@ -5,7 +5,10 @@
 #ifndef F767_SIMPLE_UDP_F767ETH_H
 #define F767_SIMPLE_UDP_F767ETH_H
 
+#include "mbed.h"
 #include "dataStruct.h"
+
+DigitalOut LED(LED1);
 
 class f767eth{
     ip_addr_t dst_addr;
@@ -24,7 +27,10 @@ public:
 };
 
 void f767eth::init() {
+    LED = 1;
+    MX_LWIP_Setaddres(192,168,1,20);
     MX_LWIP_Init();
+
     ptel_pcb = udp_new();
 
     //  ip4_addr_t dst_addr;
@@ -33,19 +39,21 @@ void f767eth::init() {
 //  const unsigned short dst_port = 8080;
 
 //    IP4_ADDR(&dst_addr,192,168,1,125);
-    ip4addr_aton("10.0.1.4", &dst_addr);
 
-    printf("%s\n\r", ip4addr_ntoa(&dst_addr));
+    ip4addr_aton("192.168.1.214", &dst_addr); // set the adresses
 
-    printf("%d\n\r", dst_addr);
+    printf("%s\n\r", ip4addr_ntoa(&dst_addr)); // decode the adresses
 
-    //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234); //sdfasd
+    printf("%" PRId32"\n\r", dst_addr);
+
+    //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234); //sdfasa
     MX_LWIP_Process();
     udp_bind(ptel_pcb, IP_ADDR_ANY, 54321);
     udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(recv), NULL);
 }
 
 void f767eth::send() {
+    LED = !LED;
     p_send = pbuf_alloc(PBUF_TRANSPORT, sizeof(topc), PBUF_RAM);
     topc.test = tombed.test;
     memcpy(p_send->payload, &topc, sizeof(topc));
