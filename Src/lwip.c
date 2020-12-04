@@ -50,11 +50,32 @@ uint8_t GATEWAY_ADDRESS[4];
 
 /* USER CODE BEGIN 2 */
 
-void MX_LWIP_Setaddres(uint8_t address1, uint8_t address2, uint8_t address3, uint8_t address4){
-    IP_ADDRESS[0] = address1;
-    IP_ADDRESS[1] = address2;
-    IP_ADDRESS[2] = address3;
-    IP_ADDRESS[3] = address4;
+void MX_LWIP_Setaddres(char *address){
+    int count = 0;
+    for (int i = 0; i < 4; ++i) {
+        int num = 0;
+        char buf[3] = {'\0'};
+        while(!address[count] == '\0') {
+//            printf("address:%c\n\r", address[count]);
+            if (address[count] == '.') break;
+            buf[num] = address[count];
+//            printf("buf:%c\n\r", buf[num]);
+            num++;
+            count++;
+        };
+        printf("buf::%s\n\r", buf);
+        IP_ADDRESS[i] = atoi(buf);
+//        printf("IP:%d\n\r", IP_ADDRESS[i]);
+
+        count++;
+    }
+
+//    IP_ADDRESS[0] = address1;
+//    IP_ADDRESS[1] = address2;
+//    IP_ADDRESS[2] = address3;
+//    IP_ADDRESS[3] = address4;
+    printf("%d, %d, %d, %d\n\r", IP_ADDRESS[0], IP_ADDRESS[1], IP_ADDRESS[2], IP_ADDRESS[3]);
+    while(1);
 }
 
 void MX_LWIP_Readaddress(){
@@ -66,8 +87,8 @@ void MX_LWIP_Readaddress(){
     NETMASK_ADDRESS[1] = 255;
     NETMASK_ADDRESS[2] = 255;
     NETMASK_ADDRESS[3] = 0;
-    GATEWAY_ADDRESS[0] = 10;
-    GATEWAY_ADDRESS[1] = 0;
+    GATEWAY_ADDRESS[0] = 192;
+    GATEWAY_ADDRESS[1] = 168;
     GATEWAY_ADDRESS[2] = 1;
     GATEWAY_ADDRESS[3] = 1;
 }
