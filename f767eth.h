@@ -5,14 +5,16 @@
 #ifndef F767_SIMPLE_UDP_F767ETH_H
 #define F767_SIMPLE_UDP_F767ETH_H
 
+#include <Third_Party/LwIP/src/include/lwip/inet.h>
 #include "mbed.h"
 #include "dataStruct.h"
 
 DigitalOut LED(LED1);
 
 class f767eth{
+    char *src_addr = {"10.0.1.3/25"};
     ip_addr_t dst_addr;
-    const unsigned short src_port = 1235;
+    const uint16_t src_port = 1235;
     const uint16_t dst_port = 50000;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;
@@ -21,14 +23,15 @@ class f767eth{
 public:
     void init();
     void release();
+    uint32_t prefix2mask(int prefix);
     void bind();
     void send();
     static void recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_addr *addr, u16_t port);
 };
 
 void f767eth::init() {
-    LED = 1;
-    MX_LWIP_Setaddres("105.156.155.255");
+    MX_LWIP_Setaddres(src_addr);
+
     MX_LWIP_Init();
 
     ptel_pcb = udp_new();
@@ -50,15 +53,26 @@ void f767eth::init() {
     udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(recv), NULL);
 }
 
+uint32_t f767eth::prefix2mask(int prefix)
+{
+    struct in_addr mask;
+    memset(&mask, 0, sizeof(mask));
+    if (prefix) {
+        return htonl(~((1 << (32 - prefix)) - 1));
+    } else {
+        return htonl(0);
+    }
+}
+
 void f767eth::send() {
     LED = !LED;
     topc.returnCount = 114514;
-//    printf("sending\n\r");
+
     p_send = pbuf_alloc(PBUF_TRANSPORT, sizeof(topc), PBUF_RAM);
     memcpy(p_send->payload, &topc, sizeof(topc));
-//    udp_send(ptel_pcb, p);
+
     udp_sendto(ptel_pcb, p_send, &dst_addr, dst_port);
-//    udp_sendto_if(ptel_pcb, p_send, &dst_addr, dst_port, ip_route(&pcb->local_ip, &dst_addr));
+
     pbuf_free(p_send); //De-allocate packet buffer
 }
 

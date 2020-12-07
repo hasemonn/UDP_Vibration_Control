@@ -2,8 +2,8 @@
 <project version="4">
   <component name="CMakeRunConfigurationManager" shouldGenerate="true" shouldDeleteObsolete="true">
     <generated>
-      <config projectName="mbed-dev" targetName="mbed-dev" />
       <config projectName="mbed-dev" targetName="mbed-cli-build" />
+      <config projectName="mbed-dev" targetName="mbed-dev" />
     </generated>
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
@@ -17,7 +17,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Inc/lwip.h" beforeDir="false" afterPath="$PROJECT_DIR$/Inc/lwip.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Src/lwip.c" beforeDir="false" afterPath="$PROJECT_DIR$/Src/lwip.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dataStruct.h" beforeDir="false" afterPath="$PROJECT_DIR$/dataStruct.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/f767eth.h" beforeDir="false" afterPath="$PROJECT_DIR$/f767eth.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
     </list>
@@ -98,7 +97,7 @@
       <updated>1606198482750</updated>
       <workItem from="1606198483824" duration="24212000" />
       <workItem from="1606467114417" duration="35275000" />
-      <workItem from="1607071558788" duration="7561000" />
+      <workItem from="1607071558788" duration="19882000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <created>1606199793557</created>
@@ -177,7 +176,14 @@
       <option name="project" value="LOCAL" />
       <updated>1606717704360</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="still working">
+      <created>1607089189161</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1607089189161</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -191,7 +197,8 @@
     <MESSAGE value="include error" />
     <MESSAGE value="marged" />
     <MESSAGE value="working" />
-    <option name="LAST_COMMIT_MESSAGE" value="working" />
+    <MESSAGE value="still working" />
+    <option name="LAST_COMMIT_MESSAGE" value="still working" />
   </component>
   <component name="WindowStateProjectService">
     <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1606467146585">
@@ -202,30 +209,30 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="723" y="322" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606809082947" />
-    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1606717702199">
+    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1607089187434">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606717702199" />
+    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607089187434" />
     <state x="270" y="278" key="FileChooserDialogImpl" timestamp="1606882534714">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="270" y="278" key="FileChooserDialogImpl/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606882534714" />
-    <state width="463" height="281" key="GridCell.Tab.0.bottom" timestamp="1607069388463">
+    <state width="1877" height="281" key="GridCell.Tab.0.bottom" timestamp="1607327460040">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state width="463" height="281" key="GridCell.Tab.0.bottom/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607069388463" />
-    <state width="463" height="281" key="GridCell.Tab.0.center" timestamp="1607069388463">
+    <state width="1877" height="281" key="GridCell.Tab.0.bottom/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607327460040" />
+    <state width="1877" height="281" key="GridCell.Tab.0.center" timestamp="1607327460040">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state width="463" height="281" key="GridCell.Tab.0.center/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607069388463" />
-    <state width="463" height="281" key="GridCell.Tab.0.left" timestamp="1607069388463">
+    <state width="1877" height="281" key="GridCell.Tab.0.center/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607327460040" />
+    <state width="1877" height="281" key="GridCell.Tab.0.left" timestamp="1607327460040">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state width="463" height="281" key="GridCell.Tab.0.left/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607069388463" />
-    <state width="463" height="281" key="GridCell.Tab.0.right" timestamp="1607069388463">
+    <state width="1877" height="281" key="GridCell.Tab.0.left/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607327460040" />
+    <state width="1877" height="281" key="GridCell.Tab.0.right" timestamp="1607327460040">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state width="463" height="281" key="GridCell.Tab.0.right/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607069388463" />
+    <state width="1877" height="281" key="GridCell.Tab.0.right/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607327460040" />
     <state x="598" y="281" key="MultipleFileMergeDialog" timestamp="1606467275983">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
@@ -234,10 +241,10 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="468" y="165" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607074315090" />
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1607089178001">
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1607089190778">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607089178001" />
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607089190778" />
     <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1606467237162">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
@@ -250,9 +257,9 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="736" y="305" key="refactoring.ChangeSignatureDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606468822616" />
-    <state x="623" y="225" width="672" height="678" key="search.everywhere.popup" timestamp="1606810771230">
+    <state x="623" y="225" width="672" height="678" key="search.everywhere.popup" timestamp="1607325024751">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="623" y="225" width="672" height="678" key="search.everywhere.popup/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606810771230" />
+    <state x="623" y="225" width="672" height="678" key="search.everywhere.popup/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607325024751" />
   </component>
 </project>

@@ -18,6 +18,8 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
+#include <Third_Party/LwIP/src/include/lwip/inet.h>
+#include <memory.h>
 #include "lwip.h"
 #include "lwip/init.h"
 #include "lwip/netif.h"
@@ -36,7 +38,7 @@ void Error_Handler(void);
 uint32_t DHCPfineTimer = 0;
 uint32_t DHCPcoarseTimer = 0;
 /* USER CODE BEGIN 1 */
-
+int set_addr = 0;
 /* USER CODE END 1 */
 
 /* Variables Initialization */
@@ -50,43 +52,80 @@ uint8_t GATEWAY_ADDRESS[4];
 
 /* USER CODE BEGIN 2 */
 
+uint32_t prefix2mask(int prefix){
+    struct in_addr mask;
+    memset(&mask, 0, sizeof(mask));
+    if (prefix) {
+        return htonl(~((1 << (32 - prefix)) - 1));
+    } else {
+        return htonl(0);
+    }
+}
+
 void MX_LWIP_Setaddres(char *address){
+//    printf("address: %s\n\r", address);
+
     int count = 0;
     for (int i = 0; i < 4; ++i) {
         int num = 0;
         char buf[3] = {'\0'};
-        while(!address[count] == '\0') {
-//            printf("address:%c\n\r", address[count]);
+        while(1) {
+            if (address[count] == '/') break;
             if (address[count] == '.') break;
             buf[num] = address[count];
-//            printf("buf:%c\n\r", buf[num]);
             num++;
             count++;
         };
-        printf("buf::%s\n\r", buf);
+//        printf("buf:%s\n\r", buf);
         IP_ADDRESS[i] = atoi(buf);
-//        printf("IP:%d\n\r", IP_ADDRESS[i]);
-
         count++;
     }
 
-//    IP_ADDRESS[0] = address1;
-//    IP_ADDRESS[1] = address2;
-//    IP_ADDRESS[2] = address3;
-//    IP_ADDRESS[3] = address4;
-    printf("%d, %d, %d, %d\n\r", IP_ADDRESS[0], IP_ADDRESS[1], IP_ADDRESS[2], IP_ADDRESS[3]);
-    while(1);
+    int num = 0;
+    char buf[2] = {'\0'};
+    while(!address[count] == '\0') {
+        buf[num] = address[count];
+        num++;
+        count++;
+    }
+    int prefix = atoi(buf);
+//    printf("prefix: %d\n\r", prefix);
+
+    struct in_addr netmask;
+    netmask.s_addr = prefix2mask(prefix);
+    char *mask = inet_ntoa(netmask);
+
+//    printf("mask:%s\n\r", mask);
+    count = 0;
+    for (int i = 0; i < 4; ++i) {
+        int num = 0;
+        char buf[3] = {'\0'};
+        while(!mask[count] == '\0') {
+            if (mask[count] == '.') break;
+            buf[num] = mask[count];
+            num++;
+            count++;
+        }
+//        printf("buf:%s\n\r", buf);
+        NETMASK_ADDRESS[i] = atoi(buf);
+        count++;
+    }
+
+    set_addr = 1;
 }
 
 void MX_LWIP_Readaddress(){
-    //    IP_ADDRESS[0] = 10;
-    //    IP_ADDRESS[1] = 0;
-    //    IP_ADDRESS[2] = 1;
-    //    IP_ADDRESS[3] = 3;
-    NETMASK_ADDRESS[0] = 255;
-    NETMASK_ADDRESS[1] = 255;
-    NETMASK_ADDRESS[2] = 255;
-    NETMASK_ADDRESS[3] = 0;
+    if (!set_addr) {
+        printf("Does not set the IP address\n\rPlease call MX_LWIP_Setaddres(char *address)\n\r");
+        IP_ADDRESS[0] = 1;
+        IP_ADDRESS[1] = 1;
+        IP_ADDRESS[2] = 1;
+        IP_ADDRESS[3] = 1;
+        NETMASK_ADDRESS[0] = 255;
+        NETMASK_ADDRESS[1] = 255;
+        NETMASK_ADDRESS[2] = 255;
+        NETMASK_ADDRESS[3] = 0;
+    }
     GATEWAY_ADDRESS[0] = 192;
     GATEWAY_ADDRESS[1] = 168;
     GATEWAY_ADDRESS[2] = 1;
@@ -116,7 +155,7 @@ void MX_LWIP_Init(void)
     MX_LWIP_Readaddress();
 
   /* Initilialize the LwIP stack without RTOS */
-  printf("bfore init\n\r");
+//  printf("bfore init\n\r");
   lwip_init();
 
 //  ipaddr.addr = 0;
@@ -129,11 +168,11 @@ void MX_LWIP_Init(void)
   IP4_ADDR(&gw, GATEWAY_ADDRESS[0], GATEWAY_ADDRESS[1], GATEWAY_ADDRESS[2], GATEWAY_ADDRESS[3]);
 
   /* add the network interface (IPv4/IPv6) without RTOS */
-  printf("bfore add\n\r");
+//  printf("bfore add\n\r");
   netif_add(&gnetif, &ipaddr, &netmask, &gw, NULL, &ethernetif_init, &ethernet_input);
 
   /* Registers the default network interface */
-  printf("bfore regist\n\r");
+//  printf("bfore regist\n\r");
   netif_set_default(&gnetif);
 
   if (netif_is_link_up(&gnetif))
@@ -153,7 +192,7 @@ void MX_LWIP_Init(void)
 
 //  gnetif.ip_addr.addr;
 
-  printf("set adresses: %s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
+  printf("set address: %s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
   printf("set netmask: %s\n\r", ip4addr_ntoa(&gnetif.netmask));
   printf("set gateway: %s\n\r", ip4addr_ntoa(&gnetif.gw));
 
