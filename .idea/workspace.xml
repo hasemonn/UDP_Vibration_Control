@@ -13,13 +13,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="561ca9cf-22f5-4a8c-8fcb-ac44e46cf2fc" name="Default Changelist" comment="Corresponding to CIDR">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Inc/lwip.h" beforeDir="false" afterPath="$PROJECT_DIR$/Inc/lwip.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Src/lwip.c" beforeDir="false" afterPath="$PROJECT_DIR$/Src/lwip.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/f767eth.h" beforeDir="false" afterPath="$PROJECT_DIR$/f767eth.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
-    </list>
+    <list default="true" id="561ca9cf-22f5-4a8c-8fcb-ac44e46cf2fc" name="Default Changelist" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -97,7 +91,7 @@
       <updated>1606198482750</updated>
       <workItem from="1606198483824" duration="24212000" />
       <workItem from="1606467114417" duration="35275000" />
-      <workItem from="1607071558788" duration="26929000" />
+      <workItem from="1607071558788" duration="27235000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <created>1606199793557</created>
@@ -190,7 +184,14 @@
       <option name="project" value="LOCAL" />
       <updated>1607330735995</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Almost code was completed">
+      <created>1607417283783</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1607417283783</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -206,7 +207,8 @@
     <MESSAGE value="working" />
     <MESSAGE value="still working" />
     <MESSAGE value="Corresponding to CIDR" />
-    <option name="LAST_COMMIT_MESSAGE" value="Corresponding to CIDR" />
+    <MESSAGE value="Almost code was completed" />
+    <option name="LAST_COMMIT_MESSAGE" value="Almost code was completed" />
   </component>
   <component name="WindowStateProjectService">
     <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1606467146585">
@@ -217,10 +219,10 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="723" y="322" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606809082947" />
-    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1607417056731">
+    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1607417281918">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607417056731" />
+    <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607417281918" />
     <state x="270" y="278" key="FileChooserDialogImpl" timestamp="1606882534714">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
@@ -249,10 +251,10 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="468" y="165" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607074315090" />
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1607330737813">
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1607417285174">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607330737813" />
+    <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607417285174" />
     <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1606467237162">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
