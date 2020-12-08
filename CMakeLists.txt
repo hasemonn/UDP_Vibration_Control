@@ -798,7 +798,7 @@ ADD_EXECUTABLE(mbed-dev
 
         main.cpp
         f767eth.h
-        )
+        f767eth.cpp)
 SET_TARGET_PROPERTIES(mbed-dev PROPERTIES ENABLE_EXPORTS 1)
 # add syslibs dependencies to create the correct linker order
 TARGET_LINK_LIBRARIES(mbed-dev -lstdc++ -lsupc++ -lm -lc -lgcc -lnosys)

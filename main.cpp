@@ -7,6 +7,12 @@
 #include "udp.h"
 #include "f767eth.h"
 
+
+DigitalOut my_led1(LED1);
+DigitalOut my_led2(LED2);
+DigitalOut my_led3(LED3);
+
+
 f767eth udp{};
 
 void buf(){
@@ -15,6 +21,10 @@ void buf(){
 
 int main() {
     printf("\n\r-----mbed st@rt-----\n\r");
+
+    my_led1 = 0;
+    my_led2 = 0;
+    my_led3 = 0;
 
     udp.init();
 
