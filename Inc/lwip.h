@@ -60,7 +60,8 @@ void MX_LWIP_Process(void);
 
 /* USER CODE BEGIN 1 */
 uint32_t prefix2mask(int prefix);
-void MX_LWIP_Setaddres(char *address);
+void MX_LWIP_Setaddres(char *address_CIDR, char *gateway);
+//void MX_LWIP_Setaddres(char *address);
 void MX_LWIP_Readaddress();
 /* USER CODE END 1 */
 #endif /* WITH_RTOS */

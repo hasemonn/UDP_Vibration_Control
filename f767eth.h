@@ -12,10 +12,12 @@
 DigitalOut LED(LED1);
 
 class f767eth{
-    char *src_addr = {"10.0.1.3/25"};
-    ip_addr_t dst_addr;
-    const uint16_t src_port = 1235;
-    const uint16_t dst_port = 50000;
+    char *src_addr = {"10.0.1.3/24"};   //send address, must save the CIDR type (ex. {"10.0.1.3/24"}
+    char *src_gateway = {"10.0.0.1"};   //send gatewey (ex. {"10.0.0.1"}
+    const uint16_t src_port = 1235;     //send port (ex. 12345
+    char *dst_sddr = {"10.0.1.4"};      //receive address, (ex. {"10.0.1.4"}
+    const uint16_t dst_port = 50000;    //receive port (ex. 12345
+    ip_addr_t ip4_dst_addr;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;
     inline static toMbed tombed;
@@ -23,45 +25,29 @@ class f767eth{
 public:
     void init();
     void release();
-    uint32_t prefix2mask(int prefix);
     void bind();
     void send();
     static void recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_addr *addr, u16_t port);
 };
 
 void f767eth::init() {
-    MX_LWIP_Setaddres(src_addr);
-
+    printf("-----UDP settings st@rt-----\n\r");
+    MX_LWIP_Setaddres(src_addr, src_gateway);
     MX_LWIP_Init();
 
     ptel_pcb = udp_new();
 
-    //  ip4_addr_t dst_addr;
-//  ip_addr_t dst_addr;
-//  const unsigned short src_port = 12345;
-//  const unsigned short dst_port = 8080;
+    ip4addr_aton("10.0.1.4", &ip4_dst_addr); // set the adresses
 
-//    IP4_ADDR(&dst_addr,192,168,1,125);
-
-    ip4addr_aton("10.0.1.4", &dst_addr); // set the adresses
-
-//    printf("Checking addresses:%s\n\r", ip4addr_ntoa(&dst_addr)); // decode the adresses
-
-    //  udp_bind(ptel_pcb, IP_ADDR_BROADCAST, 1234); //sdfasa
     MX_LWIP_Process();
     udp_bind(ptel_pcb, IP_ADDR_ANY, src_port);
     udp_recv(ptel_pcb, reinterpret_cast<udp_recv_fn>(recv), NULL);
-}
+    printf("set my port: %d\n\r", src_port);
+    printf("set send address: %s\n\r", ip4addr_ntoa(&ip4_dst_addr));
+    printf("set send port: %d\n\r", dst_port);
+    printf("-----UDP settings end-----\n\r");
+    printf("-----UDP connection st@rt-----\n\r");
 
-uint32_t f767eth::prefix2mask(int prefix)
-{
-    struct in_addr mask;
-    memset(&mask, 0, sizeof(mask));
-    if (prefix) {
-        return htonl(~((1 << (32 - prefix)) - 1));
-    } else {
-        return htonl(0);
-    }
 }
 
 void f767eth::send() {
@@ -71,7 +57,7 @@ void f767eth::send() {
     p_send = pbuf_alloc(PBUF_TRANSPORT, sizeof(topc), PBUF_RAM);
     memcpy(p_send->payload, &topc, sizeof(topc));
 
-    udp_sendto(ptel_pcb, p_send, &dst_addr, dst_port);
+    udp_sendto(ptel_pcb, p_send, &ip4_dst_addr, dst_port);
 
     pbuf_free(p_send); //De-allocate packet buffer
 }

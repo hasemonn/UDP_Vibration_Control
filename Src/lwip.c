@@ -62,9 +62,40 @@ uint32_t prefix2mask(int prefix){
     }
 }
 
-void MX_LWIP_Setaddres(char *address){
-//    printf("address: %s\n\r", address);
+void MX_LWIP_Setaddres(char *ipaddr_CIDR, char *gataway){
+    /* divided to ip address and prefix  */
+    int count, num, prefix = 0;
+    char buf[15] = {'\0'};
+    /* address part */
+    while(1) {
+        if (ipaddr_CIDR[count] == '/') break;
+        buf[num] = ipaddr_CIDR[count];
+        num++;
+        count++;
+    };
+    ip4addr_aton(buf, &ipaddr); //set the ip address
+//    printf("%s\n\r", ip4addr_ntoa(&ipaddr)); //check the adress
 
+    /* netmask part */
+    count++;
+    memset(buf, '\0', sizeof(buf));
+    num = 0;
+    while (1){
+        if (ipaddr_CIDR[count] == '\0') break;
+        buf[num] = ipaddr_CIDR[count];
+        num++;
+        count++;
+    }
+
+    netmask.addr = prefix2mask(atoi(buf)); //set the netmask
+//    printf("%s\n\r", ip4addr_ntoa(&netmask)); //check the netmask
+
+    ip4addr_aton(gataway, &gw); //set the gateway
+    set_addr = 1; //address set flag
+}
+
+/*
+void MX_LWIP_Setaddres(char *address){
     int count = 0;
     for (int i = 0; i < 4; ++i) {
         int num = 0;
@@ -112,7 +143,7 @@ void MX_LWIP_Setaddres(char *address){
     }
 
     set_addr = 1;
-}
+}*/
 
 void MX_LWIP_Readaddress(){
     if (!set_addr) {
@@ -125,11 +156,11 @@ void MX_LWIP_Readaddress(){
         NETMASK_ADDRESS[1] = 255;
         NETMASK_ADDRESS[2] = 255;
         NETMASK_ADDRESS[3] = 0;
+        GATEWAY_ADDRESS[0] = 10;
+        GATEWAY_ADDRESS[1] = 0;
+        GATEWAY_ADDRESS[2] = 1;
+        GATEWAY_ADDRESS[3] = 1;
     }
-    GATEWAY_ADDRESS[0] = 192;
-    GATEWAY_ADDRESS[1] = 168;
-    GATEWAY_ADDRESS[2] = 1;
-    GATEWAY_ADDRESS[3] = 1;
 }
 
 /* USER CODE END 2 */
@@ -163,9 +194,9 @@ void MX_LWIP_Init(void)
 //  gw.addr = 0;
 
   /* IP addresses initialization without DHCP (IPv4) */
-  IP4_ADDR(&ipaddr, IP_ADDRESS[0], IP_ADDRESS[1], IP_ADDRESS[2], IP_ADDRESS[3]);
-  IP4_ADDR(&netmask, NETMASK_ADDRESS[0], NETMASK_ADDRESS[1] , NETMASK_ADDRESS[2], NETMASK_ADDRESS[3]);
-  IP4_ADDR(&gw, GATEWAY_ADDRESS[0], GATEWAY_ADDRESS[1], GATEWAY_ADDRESS[2], GATEWAY_ADDRESS[3]);
+//  IP4_ADDR(&ipaddr, IP_ADDRESS[0], IP_ADDRESS[1], IP_ADDRESS[2], IP_ADDRESS[3]);
+//  IP4_ADDR(&netmask, NETMASK_ADDRESS[0], NETMASK_ADDRESS[1] , NETMASK_ADDRESS[2], NETMASK_ADDRESS[3]);
+//  IP4_ADDR(&gw, GATEWAY_ADDRESS[0], GATEWAY_ADDRESS[1], GATEWAY_ADDRESS[2], GATEWAY_ADDRESS[3]);
 
   /* add the network interface (IPv4/IPv6) without RTOS */
 //  printf("bfore add\n\r");
@@ -192,9 +223,9 @@ void MX_LWIP_Init(void)
 
 //  gnetif.ip_addr.addr;
 
-  printf("set address: %s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
-  printf("set netmask: %s\n\r", ip4addr_ntoa(&gnetif.netmask));
-  printf("set gateway: %s\n\r", ip4addr_ntoa(&gnetif.gw));
+  printf("set my address: %s\n\r", ip4addr_ntoa(&gnetif.ip_addr));
+  printf("set my netmask: %s\n\r", ip4addr_ntoa(&gnetif.netmask));
+  printf("set my gateway: %s\n\r", ip4addr_ntoa(&gnetif.gw));
 
 /* USER CODE BEGIN 3 */
 

@@ -21,8 +21,8 @@ int main() {
     Ticker recv_tick;
     Ticker send_tick;
 
-    recv_tick.attach(MX_LWIP_Process, 0.01); //0.00001
-    send_tick.attach(buf, 0.02); //0.00002
+    recv_tick.attach(MX_LWIP_Process, 0.00001); //0.00001
+    send_tick.attach(buf, 0.00002); //0.00002
 
     while (1){
         wait_us(1);
