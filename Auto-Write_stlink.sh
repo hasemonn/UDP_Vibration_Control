@@ -1,6 +1,6 @@
 #!/bin/sh
-DIR="cmake-build-crl-ssk-ubuntu/mbed-dev.bin"
-COPYCOM="st-flash write cmake-build-crl-ssk-ubuntu/mbed-dev.bin 0x8000000"
+DIR="cmake-build-crl-ssk-ubuntu/mbed-dev.hex"
+COPYCOM="st-flash --reset --format ihex write cmake-build-crl-ssk-ubuntu/mbed-dev.hex"
 
 $COPYCOM
 echo "監視対象 $DIR"
