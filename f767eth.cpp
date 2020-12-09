@@ -24,7 +24,7 @@ void f767eth::init() {
 
     ptel_pcb = udp_new();
 
-    ip4addr_aton(dst_sddr, &ip4_dst_addr); // set the dst_address
+    ip4addr_aton(dst_addr, &ip4_dst_addr); // set the dst_address
 
     MX_LWIP_Process();
     udp_bind(ptel_pcb, IP_ADDR_ANY, src_port);
