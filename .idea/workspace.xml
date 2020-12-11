@@ -8,17 +8,18 @@
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
     <configurations>
-      <configuration PROFILE_NAME="CRL-SSK-Ubuntu" CONFIG_NAME="Debug" TOOLCHAIN_NAME="CRL-SSK-Ubuntu" ENABLED="true" />
-      <configuration PROFILE_NAME="Debug" CONFIG_NAME="Debug" ENABLED="true" />
+      <configuration PROFILE_NAME="CRL-SSK-Ubuntu" CONFIG_NAME="Debug" TOOLCHAIN_NAME="CRL-SSK-Ubuntu" />
+      <configuration PROFILE_NAME="Debug" CONFIG_NAME="Debug" />
     </configurations>
   </component>
   <component name="ChangeListManager">
     <list default="true" id="561ca9cf-22f5-4a8c-8fcb-ac44e46cf2fc" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/Auto-Write_mac.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Auto-Write_stlink_mac.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/mbed-dev.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/other.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Auto-Write_stlink.sh" beforeDir="false" afterPath="$PROJECT_DIR$/Auto-Write_stlink.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/f767eth.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/f767eth.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +29,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:CRL-SSK-Ubuntu" />
   <component name="Git.Merge.Settings">
     <option name="BRANCH" value="origin/work" />
   </component>
@@ -48,39 +49,36 @@
   </component>
   <component name="PropertiesComponent">
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
-    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="true" />
     <property name="cf.first.check.clang-format" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../F767ETH" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
-    <property name="nodejs_package_manager_path" value="npm" />
     <property name="settings.editor.selected.configurable" value="web.server" />
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$" />
       <recent name="D:\F767_simple_UDP" />
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.mbed-dev">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="CLION.EXTERNAL.BUILD" enabled="true" />
       </method>
     </configuration>
-    <configuration name="mbed-cli-build" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="mbed-dev" TARGET_NAME="mbed-cli-build" CONFIG_NAME="Debug">
+    <configuration name="mbed-cli-build" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="mbed-dev" TARGET_NAME="mbed-cli-build" CONFIG_NAME="CRL-SSK-Ubuntu">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration name="mbed-dev" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="mbed-dev" TARGET_NAME="mbed-dev" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="mbed-dev" RUN_TARGET_NAME="mbed-dev">
+    <configuration name="mbed-dev" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="mbed-dev" TARGET_NAME="mbed-dev" CONFIG_NAME="CRL-SSK-Ubuntu" RUN_TARGET_PROJECT_NAME="mbed-dev" RUN_TARGET_NAME="mbed-dev">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="GradleAppRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" PASS_PARENT_ENVS_2="true">
+    <configuration default="true" type="GradleAppRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="com.jetbrains.cidr.cpp.gradle.execution.GradleNativeBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
@@ -101,7 +99,6 @@
       <workItem from="1606198483824" duration="24212000" />
       <workItem from="1606467114417" duration="35275000" />
       <workItem from="1607071558788" duration="37169000" />
-      <workItem from="1607516571087" duration="293000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <created>1606199793557</created>
@@ -208,22 +205,18 @@
       <option name="project" value="LOCAL" />
       <updated>1607417560589</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="flash command was fixed">
+      <created>1607596230279</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1607596230279</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initial commit" />
@@ -236,7 +229,8 @@
     <MESSAGE value="still working" />
     <MESSAGE value="Corresponding to CIDR" />
     <MESSAGE value="Almost code was completed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Almost code was completed" />
+    <MESSAGE value="flash command was fixed" />
+    <option name="LAST_COMMIT_MESSAGE" value="flash command was fixed" />
   </component>
   <component name="WindowStateProjectService">
     <state x="414" y="175" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1606467146585">
@@ -247,10 +241,11 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="723" y="322" key="#com.intellij.fileTypes.FileTypeChooser/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606809082947" />
-    <state x="513" y="88" key="CommitChangelistDialog2" timestamp="1607417559763">
-      <screen x="0" y="0" width="1920" height="1040" />
+    <state x="2106" y="-367" key="CommitChangelistDialog2" timestamp="1607596229458">
+      <screen x="1920" y="-526" width="1080" height="1880" />
     </state>
     <state x="513" y="88" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607417559763" />
+    <state x="2106" y="-367" key="CommitChangelistDialog2/0.0.1920.1040/1920.-526.1080.1880@1920.-526.1080.1880" timestamp="1607596229458" />
     <state x="270" y="278" key="FileChooserDialogImpl" timestamp="1606882534714">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
@@ -275,18 +270,21 @@
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
     <state x="598" y="281" key="MultipleFileMergeDialog/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467275983" />
-    <state x="468" y="165" key="SettingsEditor" timestamp="1607074315090">
-      <screen x="0" y="0" width="1920" height="1040" />
+    <state x="2017" y="-228" key="SettingsEditor" timestamp="1607601797304">
+      <screen x="1920" y="-526" width="1080" height="1880" />
     </state>
     <state x="468" y="165" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607074315090" />
-    <state x="552" y="253" key="Vcs.Push.Dialog.v2" timestamp="1607417562450">
-      <screen x="0" y="0" width="1920" height="1040" />
+    <state x="2017" y="-228" key="SettingsEditor/0.0.1920.1040/1920.-526.1080.1880@1920.-526.1080.1880" timestamp="1607601797304" />
+    <state x="2184" y="-69" key="Vcs.Push.Dialog.v2" timestamp="1607596232725">
+      <screen x="1920" y="-526" width="1080" height="1880" />
     </state>
     <state x="552" y="253" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1607417562450" />
-    <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1606467237162">
-      <screen x="0" y="0" width="1920" height="1040" />
+    <state x="2184" y="-69" key="Vcs.Push.Dialog.v2/0.0.1920.1040/1920.-526.1080.1880@1920.-526.1080.1880" timestamp="1607596232725" />
+    <state x="2357" y="259" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1607598261013">
+      <screen x="1920" y="-526" width="1080" height="1880" />
     </state>
     <state x="777" y="434" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1920.1040/1920.-526.1080.1880@0.0.1920.1040" timestamp="1606467237162" />
+    <state x="2357" y="259" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2/0.0.1920.1040/1920.-526.1080.1880@1920.-526.1080.1880" timestamp="1607598261013" />
     <state x="658" y="250" key="ftp.server.browser" timestamp="1606467056315">
       <screen x="0" y="0" width="1920" height="1040" />
     </state>
