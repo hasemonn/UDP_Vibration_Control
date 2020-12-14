@@ -10,11 +10,11 @@
 #include "dataStruct.h"
 
 class f767eth{
-    char *src_addr = {"10.0.1.3/24"};   //send address, must save the CIDR type (ex. {"10.0.1.3/24"}
-    char *src_gateway = {"10.0.0.1"};   //send gatewey (ex. {"10.0.0.1"}
-    const uint16_t src_port = 1235;     //send port (ex. 12345
-    char *dst_sddr = {"10.0.1.4"};      //receive address, (ex. {"10.0.1.4"}
-    const uint16_t dst_port = 50000;    //receive port (ex. 12345
+    char *src_addr = {"10.0.1.3/24"};   //my address, must save the CIDR type (ex. {"10.0.1.3/24"}
+    char *src_gateway = {"10.0.0.1"};   //my gatewey (ex. {"10.0.0.1"}
+    const uint16_t src_port = 1235;     //my port (ex. 12345
+    char *dst_addr = {"10.0.1.4"};      //send address, (ex. {"10.0.1.4"}
+    const uint16_t dst_port = 50000;    //send port (ex. 12345
     ip_addr_t ip4_dst_addr;
     struct udp_pcb *ptel_pcb;
     struct pbuf *p_send;

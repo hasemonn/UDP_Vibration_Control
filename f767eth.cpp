@@ -24,7 +24,7 @@ void f767eth::init() {
 
     ptel_pcb = udp_new();
 
-    ip4addr_aton(dst_sddr, &ip4_dst_addr); // set the dst_address
+    ip4addr_aton(dst_addr, &ip4_dst_addr); // set the dst_address
 
     MX_LWIP_Process();
     udp_bind(ptel_pcb, IP_ADDR_ANY, src_port);
@@ -38,7 +38,7 @@ void f767eth::init() {
 }
 
 void f767eth::send() {
-    topc.returnCount = tombed.checkCount;
+    topc.returnCount = tombed.checkCount + 1145;
 
     p_send = pbuf_alloc(PBUF_TRANSPORT, sizeof(topc), PBUF_RAM);
     memcpy(p_send->payload, &topc, sizeof(topc));
@@ -53,6 +53,9 @@ void f767eth::send() {
         send_time = tim.read_us();
         printf("send period: %f ms\n\r", (float)(send_time - send_old_time) / 1000 / 100000);
         send_old_time = tim.read_us();
+
+        printf("send : %d\n\r", topc.returnCount);
+
     }
 }
 
@@ -63,9 +66,9 @@ void f767eth::recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_add
         pbuf_free(p); //De-allocate packet buffer
         recv_count++;
     }
-    topc.checkCount = check_count;
-    topc.mbedCheck = check_count - tombed.returnCount;
-    check_count++;
+//    topc.checkCount = check_count;
+//    topc.mbedCheck = check_count - tombed.returnCount;
+//    check_count++;
 
     if(recv_count > 100000){
 //        printf("time: %d\n\r", recv_count);
@@ -75,5 +78,8 @@ void f767eth::recv(void *arg, struct udp_pcb *pcb, struct pbuf *p, struct ip_add
         recv_time = tim.read_us();
         printf("recv period: %f ms\n\r", (float)(recv_time - recv_old_time) / 1000 / 100000);
         recv_old_time = tim.read_us();
+
+        printf("recv : %d\n\r", tombed.checkCount);
+
     }
 }
