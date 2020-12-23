@@ -4,7 +4,7 @@
 ここから，mbedのUDP高速通信が始まる－．
 
 # Preparation
-- NUCLEO-F767ZI
+- NUCLEO-F767ZI/F746ZG
 - Linux or Mac
 
 # Codes
@@ -15,6 +15,8 @@
 
 # Execute
 コンパイルして，書き込む．
+本システムは構造体で送受信を行うため，自分の送信したいデータで構造体を定義すること．
+詳細は[ライブラリのReadme](https://github.com/crl-tdu/f7_simple_udp/tree/ba14cb17fe72ee0c3a9c9f224bb64dda44037c3f)を参照．
 
 # Note
 本コードは共同コーディング
