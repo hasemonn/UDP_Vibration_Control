@@ -2,14 +2,14 @@
 <project version="4">
   <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
-      <paths name="CRL-SSK-Ubuntu (3365eeed-b511-45b1-9bf2-105f22451e33)">
+      <paths name="CRL-SSK-Ubuntu (611e3167-26f6-4c37-8086-ddf5ef19fcdf)">
         <serverdata>
           <mappings>
-            <mapping deploy="/clion/F767_simple_UDP" local="$PROJECT_DIR$" />
+            <mapping deploy="/clion/F767_simple_UDP_New" local="$PROJECT_DIR$" />
           </mappings>
           <excludedPaths>
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
           </excludedPaths>
         </serverdata>
       </paths>

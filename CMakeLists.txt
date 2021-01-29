@@ -1,4 +1,5 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.9)
+set(BOARD_SELECT 767)
 include(mbed/mbed_build_settings.cmake)
 
 # here starts the project
@@ -8,7 +9,6 @@ PROJECT(F767_simple_UDP C CXX ASM)
 #SET(CMAKE_VERBOSE_MAKEFILE ON)
 
 include(mbed/mbed_files.cmake)
-
 include(f7_simple_udp/f7_simple_udp.cmake)
 
 ADD_EXECUTABLE(${PROJECT_NAME}
