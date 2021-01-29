@@ -1,6 +1,6 @@
 #!/bin/sh
-DIR="cmake-build-debug/mbed-dev.bin"
-COPYCOM="cp cmake-build-debug/mbed-dev.bin /Volumes/NODE_F767ZI"
+DIR="cmake-build-debug/F767_simple_UDP.bin"
+COPYCOM="cp cmake-build-debug/F767_simple_UDP.bin /Volumes/NODE_F767ZI"
 
 echo "監視対象 $DIR"
 echo "実行コマンド $COPYCOM"

@@ -1,6 +1,6 @@
 #!/bin/sh
-DIR="cmake-build-debug/mbed-dev.hex"
-COPYCOM="st-flash --reset --format ihex write cmake-build-debug/mbed-dev.hex"
+DIR="cmake-build-debug/F767_simple_UDP.hex"
+COPYCOM="st-flash --reset --format ihex write cmake-build-debug/F767_simple_UDP.hex"
 
 echo "監視対象 $DIR"
 echo "実行コマンド $COPYCOM"
