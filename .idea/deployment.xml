@@ -2,48 +2,16 @@
 <project version="4">
   <component name="PublishConfigData" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
-      <paths name="CRL-SSK-Ubuntu (cda72966-8d22-4899-bfbc-ace224f12b1d)">
+      <paths name="CRL-SSK-Ubuntu (611e3167-26f6-4c37-8086-ddf5ef19fcdf)">
         <serverdata>
           <mappings>
-            <mapping deploy="/clion/F767_simple_UDP" local="$PROJECT_DIR$" />
-          </mappings>
-          <excludedPaths>
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
-            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
-          </excludedPaths>
-        </serverdata>
-      </paths>
-      <paths name="CRL-shattle (739728b6-5af7-4425-8dc4-c488ec4cb1dc)">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="Raspberry Pi 4 (e6097cb4-cc86-41d5-b25b-abb1e00865b3)">
-        <serverdata>
-          <mappings>
-            <mapping deploy="/tmp/tmp.8R5TPWTkic" local="$PROJECT_DIR$" />
+            <mapping deploy="/clion/F767_simple_UDP_New" local="$PROJECT_DIR$" />
           </mappings>
           <excludedPaths>
             <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-crl-ssk-ubuntu" />
+            <excludedPath local="true" path="$PROJECT_DIR$/cmake-build-debug" />
           </excludedPaths>
-        </serverdata>
-      </paths>
-      <paths name="Raspberrypi (197869f7-b9f9-4ebe-b229-961a09744919)">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
-        </serverdata>
-      </paths>
-      <paths name="Thinkpad-X220 (58f732ae-c17c-45b9-8609-510cf3c87e2f)">
-        <serverdata>
-          <mappings>
-            <mapping local="$PROJECT_DIR$" web="/" />
-          </mappings>
         </serverdata>
       </paths>
     </serverData>
