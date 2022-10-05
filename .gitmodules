@@ -1,3 +1,6 @@
 [submodule "f7_simple_udp"]
 	path = f7_simple_udp
 	url = https://github.com/crl-tdu/f7_simple_udp
+[submodule "mbed"]
+	path = mbed
+	url = https://github.com/crl-tdu/mbed
