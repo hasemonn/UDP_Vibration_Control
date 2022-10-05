@@ -12,7 +12,7 @@
 #include "function.h"
 
 int main() {
-	printf("\n\r--------MCOM ST@RT--------\n\r");
+	printf("\n\r--------mbed ST@RT--------\n\r");
 
 	/* Set up tickers */
 	Ticker recv_tick;
@@ -21,10 +21,10 @@ int main() {
 	/* Initialize UDP */
 	udp.init(
 			true,
-			"192.168.10.33/24",
-			"192.168.10.1",
+			"192.168.2.100/24",
+			"192.168.2.1",
 			1235,
-			"192.168.10.115",
+			"192.168.2.101",
 			12345
 	);     // No call this function, no life
 
