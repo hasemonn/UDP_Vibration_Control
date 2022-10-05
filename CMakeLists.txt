@@ -3,7 +3,7 @@ set(BOARD_SELECT 767)
 include(mbed/mbed_build_settings.cmake)
 
 # here starts the project
-PROJECT(F767_simple_UDP C CXX ASM)
+PROJECT(F7_UDP_DEMO C CXX ASM)
 
 # uncomment below to have a verbose build process
 #SET(CMAKE_VERBOSE_MAKEFILE ON)
@@ -17,6 +17,8 @@ ADD_EXECUTABLE(${PROJECT_NAME}
         ${f7_simple_udp_files}
         main.cpp
         dataStruct.h
+        function.h
+        config.h
         #ここにソースを追加していく
         )
 
