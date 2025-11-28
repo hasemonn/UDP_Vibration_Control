@@ -1,0 +1,8 @@
+{
+  "target_overrides": {
+    "*": {
+      "target.c_flags_add": ["-Wno-register"],
+      "target.cpp_flags_add": ["-Wno-register"]
+    }
+  }
+}
